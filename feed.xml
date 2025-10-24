@@ -1,4 +1,71 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US"><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en-US" /><updated>2025-04-11T10:14:52-04:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Eugenio Culurciello Blog</title><subtitle>A minimal, responsive, and powerful Jekyll theme for presenting professional writing.</subtitle><entry><title type="html">100x microsystems and microchips</title><link href="http://localhost:4000/2025/03/27/microsystems.html" rel="alternate" type="text/html" title="100x microsystems and microchips" /><published>2025-03-27T00:00:00-04:00</published><updated>2025-03-27T00:00:00-04:00</updated><id>http://localhost:4000/2025/03/27/microsystems</id><content type="html" xml:base="http://localhost:4000/2025/03/27/microsystems.html"><![CDATA[<h1 id="100x-microsystems-and-microchips">100x microsystems and microchips</h1>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US"><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en-US" /><updated>2025-10-24T13:40:39-04:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Eugenio Culurciello Blog</title><subtitle>A minimal, responsive, and powerful Jekyll theme for presenting professional writing.</subtitle><entry><title type="html">The Last Program We Ever Wrote</title><link href="http://localhost:4000/2025/10/24/automated.html" rel="alternate" type="text/html" title="The Last Program We Ever Wrote" /><published>2025-10-24T00:00:00-04:00</published><updated>2025-10-24T00:00:00-04:00</updated><id>http://localhost:4000/2025/10/24/automated</id><content type="html" xml:base="http://localhost:4000/2025/10/24/automated.html"><![CDATA[<h1 id="the-last-program-we-ever-wrote">The Last Program We Ever Wrote</h1>
+
+<p><img src="/assets/2025-10-24-automated/1.jpg" alt="" /></p>
+
+<p>When I began working on neural network research, our goal was audacious: to design the last program we would ever write. We wanted to create a neural network capable of designing any other neural network.
+It was 1998. Neural networks were still in their infancy—hard to train, limited by scarce data, and constrained by computing power. But with the rise of camera phones in the early 2000s, the world changed. Every mobile device could now capture images, and social networks began tagging enormous volumes of data. These same social media giants then leveraged their vast data and neural networks to tag, categorize, and promote even more content. Data—and the ability to learn from it—exploded.
+Fast forward to 2017–2022, and our dream began to materialize. Neural networks learned to write text. Large Language Models (LLMs), powered by the Transformer architecture introduced in 2017, could predict the next word in a sentence—and thus generate entire passages from a simple prompt. Because they could write text, they could also write code. With the rise of GitHub, the largest public repository of source code ever assembled, these models had access to humanity’s collective programming knowledge. Suddenly, LLMs could read and write code on their own.
+We had done it. We had written the last program—because now, the neural networks could write the rest.
+By 2025, coding-capable LLMs have become the dominant force in software creation, and their abilities continue to expand rapidly. Just two years ago, we could only dream of models capable of generating entire multi-file projects. Early LLMs could write simple routines in a chat window, but couldn’t yet manage complex, iterative workflows—updating, testing, and refining code across multiple files. All of that changed in the past few years. Today, agentic coding systems are extraordinarily productive, capable of building, debugging, and maintaining software almost autonomously.
+Another remarkable development is code translation. Modern LLMs can now translate from one programming language to another as naturally as they translate between human languages. In the past, this was slow, tedious work requiring deep expertise in both languages. Today, it hardly matters which languages you know—LLMs can seamlessly transform entire codebases across paradigms and ecosystems without hesitation.
+An intriguing consequence of this progress is that digital hardware—especially processors and other chips—is also designed through code. This means that LLMs can, in principle, design not only the software that runs on hardware, but also the hardware itself.
+Automated coding continues to improve daily. User interface (UI) design and automated code testing are becoming increasingly sophisticated. Even now, I’m impressed by how coding agents can perform complex UI testing driven entirely by natural language prompts.
+The value of LLMs and generative AI in text-based tasks like programming is undeniable. They are transforming not only how we write code—but how we conceive of software itself.</p>
+
+<h2 id="implications">Implications</h2>
+
+<p>Because we now have computers capable of writing complex code, tasks that were once difficult are becoming remarkably easy. Even individuals with limited coding experience can now build web applications—or even mobile apps—to a surprising degree. And all of this can be done rapidly: what used to take weeks or months can now be achieved in just a few hours of collaboration with a large language model. Today, a two- or three-hour coding session can produce what once required a team of engineers and extensive development cycles. For expert developers, this means accomplishing in hours what entire teams used to complete over much longer periods.
+In the past, we used to call exceptionally productive engineers “10x engineers”—those who could design and implement large projects with extraordinary speed and precision. But today, the true 10x engineer is the large language model itself. We have, in many ways, automated ourselves out of the job. And as of now, the effects of this shift are already rippling through society.
+The first and most direct consequence is in the job market. Computer scientists and software developers may find it increasingly difficult to secure traditional coding roles, as LLMs can perform many of these tasks more efficiently and at lower cost. Software development teams are becoming smaller, and the overall structure of software design is changing. The ideation and architectural stages—once followed by large implementation teams—are now led by a few humans guiding the AI.
+Computer science degrees will still hold great value, especially for understanding complex systems, architectures, and networks. After all, computer science is not just about writing code—it’s about understanding computation itself. However, the routine act of coding, which once consumed much of a developer’s time, is rapidly being automated.
+That said, designing complex systems will continue to require human expertise—at least for now. The creative process of deciding what to build, how to structure it, and how to meet human needs still benefits from deep domain knowledge, intuition, and context that AI systems have yet to fully replicate.</p>
+
+<h2 id="prospects">Prospects</h2>
+
+<p>Maybe details don’t matter as much anymore.
+So, what’s next for young people interested in computer science and aspiring to build a career in this field? I would suggest focusing on the big picture—understanding systems, and even systems of systems. For example, no coding agent today can physically assemble a computing rack or a gaming PC, though they can offer excellent recommendations on which components to use.
+Learning how to architect systems remains an essential skill. Requirements and specifications translate into different system architectures, and effectively guiding AI tools in design still requires a solid grasp of how systems work. A generic prompt like “design a computer rack” won’t yield an optimal or balanced result on its own. You still need to specify details such as connectivity, data rates, processors, thermal loads, and target devices. AI tools can assist with the design process, but they may not always select the perfect components—or even understand your priorities without clear direction.
+LLMs also make mistakes and can produce incomplete or inaccurate solutions, often because our prompts are too vague or our specifications too sparse.
+So, do details still matter? Of course they do—especially if you want your design to meet precise requirements. However, with AI tools, we no longer need to manage every detail ourselves. Instead, we must focus on the broader design intent—the big picture that guides the details.
+And, of course, AI still can’t build physical systems. We’re still waiting for the day when robots can assemble that computing rack for us.</p>
+
+<h2 id="the-window-is-closing">The window is closing</h2>
+
+<p>As AI tools become more capable, they are taking on an ever-growing share of our daily tasks.</p>
+
+<p>Office automation has been developing for decades, but only recently have we reached the point where AI systems can perform many of the cognitive and creative tasks once reserved for humans. Today, we have tools that can:</p>
+
+<ul>
+  <li>Redact and edit text</li>
+  <li>Improve writing (even this very passage)</li>
+  <li>Translate between languages</li>
+  <li>Search, sort, and organize data</li>
+  <li>Summarize long or complex content</li>
+  <li>Research topics and synthesize information</li>
+</ul>
+
+<p>And now, AI is transforming the world of computing itself. In just the past few years, large language models have demonstrated remarkable abilities in:</p>
+
+<ul>
+  <li>Writing code across multiple programming languages</li>
+  <li>Translating code from one language to another</li>
+  <li>Planning and managing multi-file software projects</li>
+  <li>Debugging and testing complex systems</li>
+</ul>
+
+<p>In the near future, once AI systems cross the physical barrier through advanced robotics, they will be able to assist with—or even perform—many of the physical tasks humans do today. The combination of intelligent software and capable robotics will mark the next major wave of automation, one that extends from digital workspaces into the real world.</p>
+
+<p>So what should we learn to prepare for this future? Traditional disciplines will remain valuable, but their roles will evolve. Humans will increasingly act as directors or architects—guiding AI tools rather than performing every detailed step themselves. AI systems are already strong in planning, design, and architecture, but they still need humans to define goals, constraints, and specifications—in other words, to tell them what to build and why.</p>
+
+<p>Therefore, the key skill for future generations will not be manual implementation but conceptual thinking—the ability to specify, design, and guide. We can safely let go of many implementation details, just as most of us no longer understand the inner workings of a radio, a television, a computer, or a printer—yet we use them effectively every day.</p>
+
+<p>In the age of intelligent automation, understanding the big picture—how systems interact, what problems to solve, and how to communicate intent—will matter far more than knowing every technical detail.</p>
+
+<h2 id="about-the-author">about the author</h2>
+
+<p>I have more than 20 years of experience in neural networks in both hardware and software (a rare combination). About me:  <a href="https://medium.com/@culurciello/">Medium</a>,  <a href="https://culurciello.github.io/">webpage</a>,  <a href="https://scholar.google.com/citations?user=SeGmqkIAAAAJ">Scholar</a>,  <a href="https://www.linkedin.com/in/eugenioculurciello/">LinkedIn</a>.</p>
+
+<p>If you found this article useful, please consider a  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a>  to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[The Last Program We Ever Wrote]]></summary></entry><entry><title type="html">100x microsystems and microchips</title><link href="http://localhost:4000/2025/03/27/microsystems.html" rel="alternate" type="text/html" title="100x microsystems and microchips" /><published>2025-03-27T00:00:00-04:00</published><updated>2025-03-27T00:00:00-04:00</updated><id>http://localhost:4000/2025/03/27/microsystems</id><content type="html" xml:base="http://localhost:4000/2025/03/27/microsystems.html"><![CDATA[<h1 id="100x-microsystems-and-microchips">100x microsystems and microchips</h1>
 
 <p><img src="/assets/2025-03-27-microsystems/1.png" alt="" /></p>
 
@@ -799,82 +866,4 @@ Yet we failed to translate research into a revolution that can bring back to our
 
 <p>I have more than 20 years of experience in neural networks in both hardware and software (a rare combination). About me:  <a href="https://medium.com/@culurciello/">Medium</a>,  <a href="https://culurciello.github.io/">webpage</a>,  <a href="https://scholar.google.com/citations?user=SeGmqkIAAAAJ">Scholar</a>,  <a href="https://www.linkedin.com/in/eugenioculurciello/">LinkedIn</a>.</p>
 
-<p>If you found this article useful, please consider a  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a>  to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[]]></summary></entry><entry><title type="html">Should we worry about AI (machine-learning)?</title><link href="http://localhost:4000/2023/05/24/Should-we-worry-about-AI.html" rel="alternate" type="text/html" title="Should we worry about AI (machine-learning)?" /><published>2023-05-24T00:00:00-04:00</published><updated>2023-05-24T00:00:00-04:00</updated><id>http://localhost:4000/2023/05/24/Should-we-worry-about-AI</id><content type="html" xml:base="http://localhost:4000/2023/05/24/Should-we-worry-about-AI.html"><![CDATA[<h1 id="should-we-worry-about-ai-machine-learning">Should we worry about AI (machine-learning)?</h1>
-
-<p>I have to start this discussion with a note. AI = artificial intelligence. What that really means is not well defined. In my mind…</p>
-
-<p><img src="/assets/2023-05-24_Should-we-worry-about-AI--machine-learning/1*k0dmcWMTEoGspk3y_CztiA.png" alt="" /></p>
-
-<p>Artificial intelligence that is nice — by DALL-E2</p>
-
-<p>I have to start this discussion with a note. AI = artificial intelligence. What that really means is not well defined. In my mind intelligence means being able to use acquired knowledge to solve problems never encountered before, optimizing utility.</p>
-
-<p>These days the words “AI” are everywhere, but maybe we should start by saying that most of what is labeled AI today is really just “a machine learning algorithm and architecture”.</p>
-
-<p>I like to start with this because I think it sets the tone for everything else. People have seen movies about AI and what it can do. They have seen AI controlling spaceships that get rid of their crew. AI that creates robot to wipe out the human race. AI that starts an atomic war and ends our planet.</p>
-
-<p>There are also movies about AI curing all diseases, designing new devices, re-programming humans for the betterment of our world (yep!). And many more fantasies that paint a more rosy future.</p>
-
-<p><strong>These are movies, stories, fantasies. They are not real.</strong></p>
-
-<p><img src="/assets/2023-05-24_Should-we-worry-about-AI--machine-learning/1*iAM7eBIWa5tahJmitQTRIw.png" alt="" /></p>
-
-<p>Artificial intelligence that is evil — by DALL-E2</p>
-
-<blockquote>
-  <p>the question is: can they be real one day?</p>
-</blockquote>
-
-<p>The answer is: nobody knows; we cannot predict the future. But because we are holding machines at a higher standard than humans, maybe we can take a quick look and summarize where humans stand in all this. What have humans done to other humans and to the environment so far in the last 100,000s of years since we have been around?</p>
-
-<p>Humans grouped together and started to gather all possible resources from the environment. They would kill other animals, humans without much thought if only to take their land and resources. For a long time we were not able to destabilize the planet, beside being so nasty to each other. But then in the late 1800s we started building large machines that can cut trees and flatten the soil easily. Then the last 200 years we have be raping the planet with no end in sight. To the point that today we know well that if we keep going ahead we will have no planet any longer, no home to live in.</p>
-
-<blockquote>
-  <p>We are eating away our own Mother Earth, and we not very nice about it.</p>
-</blockquote>
-
-<p>Now in the last 50 years or so we have built computers and we are trying to replicate our brain into machines. Given our past, we should be concerned about what we are building. After all the previous machines were not very nice to the planet. And our war machinery also is not very nice to other humans. In the last 50 years we have created weapons that can wipe out all living things in this planet if we wanted to.</p>
-
-<p>So yes I would think we should be concerned about anything that we are building, AI or not.</p>
-
-<p>If we succeed in building a real artificial brain like our own or better, we are basically bypassing evolution. This artificial intelligence can possibly create much more dangerous machines than the ones we build before. This artificial intelligence may start to see us humans as a competitor for Earth resources. This artificial intelligence may think of us the same thoughts we think of insects and other animals: that it is ok to keep them around as long as they are not in our way. Or the planet for that matter: we can keep this forest as long as we do not need it for a new housing development.</p>
-
-<p>Maybe this artificial intelligence will be so superior that it may reprogram our brains so that we can act as machines for its cause. But then why? It may be able to build much better machines than we can, and we would just be useless. I seriously do not believe it will use us as slaves. I do not think it will use us as batteries. But maybe this artificial intelligence may destroy the atmospehere of our planet while building the machines that it needs. Too bad we will not be able to breath. We are insect after all.</p>
-
-<p><img src="/assets/2023-05-24_Should-we-worry-about-AI--machine-learning/1*sErepqwaT4d6ZADAAL0qIw.png" alt="" /></p>
-
-<p>Artificial intelligence that is evil — by DALL-E2</p>
-
-<p><strong>Even these are just stories, fantasies, movies to be made</strong></p>
-
-<p>Nobody knows the future. Or maybe we do know it a bit, don’t we? Yes! If we keep killing forests and producing unnatural gases, the planet will heat up. By becoming too warm the planet not be a cradle for life any longer, and one day become a boring desert like Mars (sorry Mars~!).</p>
-
-<p>That artificial intelligence will be fine, by the way. It will just build a spaceship and travel the Universe, not to find a new home or to conquer it. Maybe it will just roam the Universe because it is fun to explore. Especially when you have infinite time. The Sun becomes a red giant and engulfs our Solar system? Not a problem, there are almost infinite galaxies out there, each with trillions of stars and planets. It is an adventure that never has to end.</p>
-
-<p>The artificial intelligence we built maybe will not care much about us after all. We become insignificant, like the single grains of dust that make up this Universe.</p>
-
-<p>That said… we are here today and we need to make sure our machine learning algorithms and architectures produce some value. That means maximize gain and minimize losses. But for who? The answer is simple actually: for the entire Earth as an ecosystem. We would not be here if there was no such ecosystem. So that need to be preserve even if it means sacrificing human goals and ambition and comfort and expansion.</p>
-
-<p>But we do not have good track record of caring about our own species, sexes, races, and our planet. So I am not so hopeful about our abilities to control machines. We have always gone as far as we could, but one day going far will mean we cannot turn back. We cannot undo our mistakes.</p>
-
-<p>Today we should build algorithms that are fair, that treat all humans alike. And maybe we should actually treat all human fairly and alike in any condition, in any part of the day, months, years. In any weather, in any state, in any country. In any race, in any religion or belief. We do not have a good track record of that.</p>
-
-<p>Maybe we should build algorithms that do not offend one race or prefer another. And maybe we should again do that in all aspect of our lives, not just in the context of AI. We do not have a track record of that either.</p>
-
-<p>Maybe we should build conversational algorithms that will never produce any offending dialogue. Even if we trained these algorithms with our human data, much of which is not a proper teaching material. We do not have a good track record of teaching machines nice conversational material because our website are infested with our toxicity, our hatred, our ill, our evil, our envy. We do not have a good track record of containing our emotions, both good and bad.</p>
-
-<p>Maybe we should have an overseeing department in every company that builds machine learning algorithms. But who is in that department? Other humans? And what are their beliefs? Are they representative of all humans? We do not have a good track record of creating such groups of people, of such departments.</p>
-
-<p><img src="/assets/2023-05-24_Should-we-worry-about-AI--machine-learning/1*ABZzdLsG6PfC0x07omiU4Q.png" alt="" /></p>
-
-<p>a better future for humans, our planet and AI — by DALL-E2</p>
-
-<p>Or maybe we should stop developing AI altogether — yes! That will surely save us. And maybe we should stop building weapons too, and removing trees and forests, and exploiting other humans, and all the other negative things we do that are innumerable. We also do not have a good track record of that. Sure we were able to disarm for a while and remove atomic bombs. But how fast can they come back that day that some of us decide they really need them?</p>
-
-<p>Or maybe we should just do a better job in promoting education, in learning that we have not been very nice to each other, and to our planet. And learn that we are all the same after all, and that even insects are needed for our survival. Maybe we should learn more and grow our own human intelligence before we try to build an artificial one. Maybe armed with that collective and shared knowledge, capabilities, wealth, resources, maybe we will be able to make better choices for us, the planet, and AI.</p>
-
-<h3 id="about-the-author">about the author</h3>
-
-<p>I have more than 20 years of experience in neural networks in both hardware and software (a rare combination). About me: <a href="https://medium.com/@culurciello/">Medium</a>, <a href="https://culurciello.github.io/">webpage</a>, <a href="https://scholar.google.com/citations?user=SeGmqkIAAAAJ">Scholar</a>, <a href="https://www.linkedin.com/in/eugenioculurciello/">LinkedIn</a>.</p>
-
-<p>If you found this article useful, please consider a <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a> to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Should we worry about AI (machine-learning)?]]></summary></entry></feed>
+<p>If you found this article useful, please consider a  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a>  to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[]]></summary></entry></feed>
