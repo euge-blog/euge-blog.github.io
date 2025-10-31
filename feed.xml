@@ -1,4 +1,303 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US"><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en-US" /><updated>2025-10-28T13:24:12-04:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Eugenio Culurciello Blog</title><subtitle>A minimal, responsive, and powerful Jekyll theme for presenting professional writing.</subtitle><entry><title type="html">Physical vs digital</title><link href="http://localhost:4000/2025/10/28/physical.html" rel="alternate" type="text/html" title="Physical vs digital" /><published>2025-10-28T00:00:00-04:00</published><updated>2025-10-28T00:00:00-04:00</updated><id>http://localhost:4000/2025/10/28/physical</id><content type="html" xml:base="http://localhost:4000/2025/10/28/physical.html"><![CDATA[<h1 id="physical-vs-digital">Physical vs digital</h1>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US"><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en-US" /><updated>2025-10-31T10:37:41-04:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Eugenio Culurciello Blog</title><subtitle>A minimal, responsive, and powerful Jekyll theme for presenting professional writing.</subtitle><entry><title type="html">Data-center AI cluster, rack simulator</title><link href="http://localhost:4000/2025/10/31/dc-simulator.html" rel="alternate" type="text/html" title="Data-center AI cluster, rack simulator" /><published>2025-10-31T00:00:00-04:00</published><updated>2025-10-31T00:00:00-04:00</updated><id>http://localhost:4000/2025/10/31/dc-simulator</id><content type="html" xml:base="http://localhost:4000/2025/10/31/dc-simulator.html"><![CDATA[<h1 id="data-center-ai-cluster-rack-simulator">Data-center AI cluster, rack simulator</h1>
+
+<p>Sizing an AI data center that stays relevant for 5-10 years requires navigating aggressive hardware roadmaps, evolving model architectures, and uncertain workload mixes. Decisions on GPUs, fabrics, and rack counts are costly to reverse, so teams need a quick way to stress-test assumptions before committing capital.</p>
+
+<p>To support that planning, we built a rack-scale throughput estimatora nd initial data-center simulator that models how large language models run across multiple data-center racks. The simulator sweeps tensor, pipeline, and expert parallelism, explores 4/8/16-bit quantisation, and reports sustained decode throughput along with the limiting subsystem (compute, HBM, or fabric).</p>
+
+<p><img src="/assets/2025-10-31-dc-simulator/racks.png" alt="" /></p>
+
+<p>Out of the box we include eight-rack presets for:</p>
+
+<ul>
+  <li>NVIDIA GB200 NVL72 cabinets</li>
+  <li>NVIDIA GB300 NVL72 cabinets (projected)</li>
+  <li>AMD MI300X OAM racks</li>
+  <li>AMD MI355X OAM racks (projected)</li>
+</ul>
+
+<p>The default workload is Qwen3-235B, a state-of-the-art open-source large-language-model (LLM) model suitable for high-scale inference.</p>
+
+<p>Everything is open for inspection and extension. Clone the repository, run the simulator, and contribute improvements at <a href="https://github.com/culurciello/dc-simulator">github.com/culurciello/dc-simulator</a>.</p>
+
+<h2 id="why-this-models">Why this models?</h2>
+
+<p>Many startup companies and incumbents in the field of AI applications use large language models (LLMs) to run inference at scale. However, data center providers such as Azure, AWS, and Vultr often abstract scaling parameters and infrastructure so heavily that it becomes difficult to optimize for inference performance or accurately estimate monthly operational costs.</p>
+
+<p>In addition, this abstraction limits visibility into key factors such as GPU utilization efficiency, network latency, and storage throughput—parameters that directly affect both cost and responsiveness. Without fine-grained control or transparency, teams struggle to design cost-effective scaling strategies, especially for workloads that experience variable demand or require low-latency responses.</p>
+
+<p>We decided to investigate the scaling behavior of inference on the latest AI LLM models, such as Qwen3, to better understand the performance–cost trade-offs across different deployment environments. Our goal is to measure how inference latency, throughput, and GPU utilization scale with model size, batch size, and concurrent user load.</p>
+
+<p>By running controlled experiments across multiple infrastructure providers and hardware configurations, we aim to quantify how efficiently these models can be served under real-world conditions. This includes evaluating containerized deployments, quantized model variants, and distributed inference frameworks. The results should highlight practical limits of current scaling abstractions and inform strategies for cost optimization and hardware selection in production environments.</p>
+
+<h2 id="simulation-detailed-results">Simulation detailed results</h2>
+
+<p>The optimiser landed on batch 12 for every preset; tokens/GPU flatten beyond that point because each rack is compute-bound.</p>
+
+<h3 id="batch-12-optima-by-quant-level">Batch-12 optima by quant level</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Preset</th>
+      <th>q4 Total TPS</th>
+      <th>q8 Total TPS</th>
+      <th>q16 Total TPS</th>
+      <th>Dominant Limit</th>
+      <th>Best TPxPPxEP</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>NVIDIA GB200 NVL72</td>
+      <td>182,460 tok/s</td>
+      <td>173,182 tok/s</td>
+      <td>154,627 tok/s</td>
+      <td>compute</td>
+      <td>1x1x{1,2,8}</td>
+    </tr>
+    <tr>
+      <td>NVIDIA GB300 NVL72</td>
+      <td>243,280 tok/s</td>
+      <td>230,910 tok/s</td>
+      <td>206,170 tok/s</td>
+      <td>compute</td>
+      <td>1x1x{1,2,8}</td>
+    </tr>
+    <tr>
+      <td>AMD MI300X OAM Rack</td>
+      <td>77,714 tok/s</td>
+      <td>73,763 tok/s</td>
+      <td>65,860 tok/s</td>
+      <td>compute</td>
+      <td>1x1x{1,2,8}</td>
+    </tr>
+    <tr>
+      <td>AMD MI355X OAM Rack</td>
+      <td>97,988 tok/s</td>
+      <td>93,005 tok/s</td>
+      <td>83,041 tok/s</td>
+      <td>compute</td>
+      <td>1x1x{1,2,8}</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The brace notation highlights the expert-parallel degree chosen for each quant level (1 for 4-bit, 2 for 8-bit, 8 for 16-bit).</p>
+
+<h3 id="interpretation">Interpretation</h3>
+
+<p>Computation on each GPU was the primary limiting factor in overall inference performance. Interestingly, communication bandwidth across the interconnect fabric was largely underutilized. The measured Fabric Load per Instance (GB/s) for all three cases—intra-node, inter-node, and inter-rack—was effectively zero.</p>
+
+<p>This suggests that the inference workload was dominated by local GPU computation rather than data exchange between GPUs or across racks. In other words, scaling inefficiencies were not caused by communication bottlenecks but rather by the computational intensity of the model itself. This finding implies that optimizing kernel efficiency, tensor parallelism, or GPU scheduling could yield larger performance gains than network-level optimizations in this setup.</p>
+
+<p>The communication infrastructure is underutilized because it is primarily designed to sustain training workloads, which require extensive data and gradient exchange between GPUs. In contrast, inference workloads are far less communication-intensive, as most computations are localized to individual GPUs once the model weights are loaded. As a result, high-bandwidth interconnects such as NVLink or InfiniBand remain largely idle during inference runs.</p>
+
+<p>This highlights a key mismatch between hardware design and inference requirements: data center clusters optimized for large-scale distributed training may not provide proportional efficiency when repurposed for inference at scale. Tailoring infrastructure for inference—through lighter interconnect fabrics, higher memory density per GPU, or improved batch scheduling—could significantly improve cost-performance ratios.</p>
+
+<h3 id="insights">Insights</h3>
+
+<p>Inter-rack and inter-node communication can be optimized to become more adaptive and resource-aware, enabling the system to dynamically allocate compute and communication resources based on real-time workload demands. When computation becomes the bottleneck, the infrastructure should be able to source additional GPU or accelerator capacity with minimal communication overhead. Conversely, when communication is underutilized—as observed in our measurements—the system could reconfigure the network topology or downscale link utilization to operate more efficiently using lower-cost components and switches.</p>
+
+<p>This flexibility would allow data centers to strike a better balance between performance and cost-efficiency. By decoupling inference communication requirements from training-oriented infrastructure design, future AI clusters could achieve higher utilization rates and reduced total cost of ownership (TCO) without compromising latency or throughput.</p>
+
+<h2 id="detailed-results">Detailed results</h2>
+
+<h3 id="nvidia-gb200-nvl72-8-racks-576-gpus">NVIDIA GB200 NVL72 (8 racks, 576 GPUs)</h3>
+
+<p><img src="/assets/2025-10-31-dc-simulator/nvidia_gb200_nvl72.png" alt="" /></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  Batch | Quant | Tok/GPU(avg) | Inst TPS | Tot TPS | #Inst | GPUs/Inst | TPxPPxEP | Mem/GPU (GB) | Limit | Fabric Load per Inst (GB/s intra/inter/rack) | Bounds tok/GPU(avg) (comp/hbm/comm)
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      1 |     4 |        223.81 |     223.81 |   128912.0 |   576 |         1 | 1x1x1 |       119.4 | compute |   0.0/  0.0/  0.0 |  344.3/1.43e+07/  inf
+      2 |     4 |        251.35 |     251.35 |   144778.0 |   576 |         1 | 1x1x1 |       120.4 | compute |   0.0/  0.0/  0.0 |  344.3/1.43e+07/  inf
+      4 |     4 |        278.90 |     278.90 |   160644.1 |   576 |         1 | 1x1x1 |       122.5 | compute |   0.0/  0.0/  0.0 |  344.3/1.43e+07/  inf
+      8 |     4 |        306.44 |     306.44 |   176510.2 |   576 |         1 | 1x1x1 |       126.6 | compute |   0.0/  0.0/  0.0 |  344.3/1.43e+07/  inf
+     10 |     4 |        315.31 |     315.31 |   181617.9 |   576 |         1 | 1x1x1 |       128.7 | compute |   0.0/  0.0/  0.0 |  344.3/1.43e+07/  inf
+     12 |     4 |        316.77 |     316.77 |   182460.0 |   576 |         1 | 1x1x1 |       130.8 | compute |   0.0/  0.0/  0.0 |  344.3/1.43e+07/  inf
+     16 |     4 |        316.77 |     316.77 |   182460.0 |   576 |         1 | 1x1x1 |       134.9 | compute |   0.0/  0.0/  0.0 |  344.3/1.43e+07/  inf
+      1 |     8 |        212.43 |     424.85 |   122357.1 |   288 |         2 | 1x1x2 |       132.9 | compute |   0.0/  0.0/  0.0 |  326.8/5.35e+06/1.83e+07
+      2 |     8 |        238.57 |     477.14 |   137416.4 |   288 |         2 | 1x1x2 |       134.3 | compute |   0.0/  0.0/  0.0 |  326.8/5.35e+06/1.83e+07
+      4 |     8 |        264.71 |     529.43 |   152475.8 |   288 |         2 | 1x1x2 |       137.0 | compute |   0.0/  0.0/  0.0 |  326.8/5.35e+06/1.83e+07
+      8 |     8 |        290.86 |     581.72 |   167535.1 |   288 |         2 | 1x1x2 |       142.5 | compute |   0.0/  0.0/  0.0 |  326.8/5.35e+06/1.83e+07
+     10 |     8 |        299.28 |     598.55 |   172383.1 |   288 |         2 | 1x1x2 |       145.3 | compute |   0.0/  0.0/  0.0 |  326.8/5.35e+06/1.83e+07
+     12 |     8 |        300.66 |     601.33 |   173182.4 |   288 |         2 | 1x1x2 |       148.0 | compute |   0.0/  0.0/  0.0 |  326.8/5.35e+06/1.83e+07
+     16 |     8 |        300.66 |    1202.66 |   173182.4 |   144 |         4 | 1x1x4 |       105.4 | compute |   0.1/  0.0/  0.0 |  326.8/2.68e+06/9.16e+06
+      1 |    16 |        189.67 |    1517.33 |   109247.4 |    72 |         8 | 1x1x8 |       112.4 | compute |   0.1/  0.0/  0.0 |  291.8/6.69e+05/4.58e+06
+      2 |    16 |        213.01 |    1704.07 |   122693.3 |    72 |         8 | 1x1x8 |       115.1 | compute |   0.1/  0.0/  0.0 |  291.8/6.69e+05/4.58e+06
+      4 |    16 |        236.35 |    1890.82 |   136139.1 |    72 |         8 | 1x1x8 |       120.6 | compute |   0.1/  0.0/  0.0 |  291.8/6.69e+05/4.58e+06
+      8 |    16 |        259.70 |    2077.57 |   149584.9 |    72 |         8 | 1x1x8 |       131.6 | compute |   0.1/  0.0/  0.0 |  291.8/6.69e+05/4.58e+06
+     10 |    16 |        267.21 |    2137.69 |   153913.5 |    72 |         8 | 1x1x8 |       137.2 | compute |   0.1/  0.0/  0.0 |  291.8/6.69e+05/4.58e+06
+     12 |    16 |        268.45 |    2147.60 |   154627.1 |    72 |         8 | 1x1x8 |       142.7 | compute |   0.1/  0.0/  0.0 |  291.8/6.69e+05/4.58e+06
+     16 |    16 |        268.45 |    2147.60 |   154627.1 |    72 |         8 | 1x2x4 |       105.4 | compute |   0.1/  0.0/  0.0 |  291.8/1.34e+06/4.58e+06
+</code></pre></div></div>
+<ul>
+  <li>4-bit quantisation keeps each instance on a single GPU (TP=PP=EP=1), reaching 182 k tokens/s aggregate.</li>
+  <li>Higher-precision runs increase expert parallelism to stay under the 192 GB memory cap while holding the rack compute bound.</li>
+</ul>
+
+<h3 id="nvidia-gb300-nvl72-8-racks-576-gpus">NVIDIA GB300 NVL72 (8 racks, 576 GPUs)</h3>
+
+<p><img src="/assets/2025-10-31-dc-simulator/nvidia_gb300_nvl72.png" alt="" /></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  Batch | Quant | Tok/GPU(avg) | Inst TPS | Tot TPS | #Inst | GPUs/Inst | TPxPPxEP | Mem/GPU (GB) | Limit | Fabric Load per Inst (GB/s intra/inter/rack) | Bounds tok/GPU(avg) (comp/hbm/comm)
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      1 |     4 |        298.41 |     298.41 |   171882.6 |   576 |         1 | 1x1x1 |       121.1 | compute |   0.0/  0.0/  0.0 |  459.1/1.80e+07/  inf
+      2 |     4 |        335.13 |     335.13 |   193037.4 |   576 |         1 | 1x1x1 |       122.1 | compute |   0.0/  0.0/  0.0 |  459.1/1.80e+07/  inf
+      4 |     4 |        371.86 |     371.86 |   214192.2 |   576 |         1 | 1x1x1 |       124.2 | compute |   0.0/  0.0/  0.0 |  459.1/1.80e+07/  inf
+      8 |     4 |        408.59 |     408.59 |   235346.9 |   576 |         1 | 1x1x1 |       128.3 | compute |   0.0/  0.0/  0.0 |  459.1/1.80e+07/  inf
+     10 |     4 |        420.41 |     420.41 |   242157.3 |   576 |         1 | 1x1x1 |       130.4 | compute |   0.0/  0.0/  0.0 |  459.1/1.80e+07/  inf
+     12 |     4 |        422.36 |     422.36 |   243280.0 |   576 |         1 | 1x1x1 |       132.4 | compute |   0.0/  0.0/  0.0 |  459.1/1.80e+07/  inf
+     16 |     4 |        422.36 |     422.36 |   243280.0 |   576 |         1 | 1x1x1 |       136.6 | compute |   0.0/  0.0/  0.0 |  459.1/1.80e+07/  inf
+      1 |     8 |        283.23 |     566.47 |   163142.8 |   288 |         2 | 1x1x2 |       134.6 | compute |   0.0/  0.0/  0.0 |  435.7/6.77e+06/2.14e+07
+      2 |     8 |        318.09 |     636.19 |   183221.9 |   288 |         2 | 1x1x2 |       135.9 | compute |   0.0/  0.0/  0.0 |  435.7/6.77e+06/2.14e+07
+      4 |     8 |        352.95 |     705.91 |   203301.0 |   288 |         2 | 1x1x2 |       138.7 | compute |   0.0/  0.0/  0.0 |  435.7/6.77e+06/2.14e+07
+      8 |     8 |        387.81 |     775.63 |   223380.2 |   288 |         2 | 1x1x2 |       144.2 | compute |   0.0/  0.0/  0.0 |  435.7/6.77e+06/2.14e+07
+     10 |     8 |        399.04 |     798.07 |   229844.2 |   288 |         2 | 1x1x2 |       146.9 | compute |   0.0/  0.0/  0.0 |  435.7/6.77e+06/2.14e+07
+     12 |     8 |        400.89 |     801.77 |   230909.8 |   288 |         2 | 1x1x2 |       149.7 | compute |   0.0/  0.0/  0.0 |  435.7/6.77e+06/2.14e+07
+     16 |     8 |        400.89 |     801.77 |   230909.8 |   288 |         2 | 1x1x2 |       155.2 | compute |   0.0/  0.0/  0.0 |  435.7/6.77e+06/2.14e+07
+      1 |    16 |        252.89 |    1011.55 |   145663.2 |   144 |         4 | 1x1x4 |       162.2 | compute |   0.0/  0.0/  0.0 |  389.1/1.69e+06/1.07e+07
+      2 |    16 |        284.01 |    1136.05 |   163591.0 |   144 |         4 | 1x1x4 |       165.0 | compute |   0.1/  0.0/  0.0 |  389.1/1.69e+06/1.07e+07
+      4 |    16 |        315.14 |    1260.55 |   181518.8 |   144 |         4 | 1x1x4 |       170.5 | compute |   0.1/  0.0/  0.0 |  389.1/1.69e+06/1.07e+07
+      8 |    16 |        346.26 |    2770.09 |   199446.6 |    72 |         8 | 1x1x8 |       133.3 | compute |   0.1/  0.0/  0.0 |  389.1/8.46e+05/5.34e+06
+     10 |    16 |        356.28 |    2850.25 |   205218.0 |    72 |         8 | 1x1x8 |       138.8 | compute |   0.1/  0.0/  0.0 |  389.1/8.46e+05/5.34e+06
+     12 |    16 |        357.93 |    2863.47 |   206169.5 |    72 |         8 | 1x1x8 |       144.3 | compute |   0.1/  0.0/  0.0 |  389.1/8.46e+05/5.34e+06
+     16 |    16 |        357.93 |    2863.47 |   206169.5 |    72 |         8 | 1x1x8 |       155.4 | compute |   0.1/  0.0/  0.0 |  389.1/8.46e+05/5.34e+06
+</code></pre></div></div>
+<ul>
+  <li>Higher sustained FLOPs (<code class="language-plaintext highlighter-rouge">llm_cluster_simulator.py:123</code>) lift tokens/GPU to 422 at batch 12 with INT4 weights.</li>
+  <li>Even at large batches, the intra-rack fabric remains idle, so scaling hinges purely on compute throughput.</li>
+</ul>
+
+<h3 id="amd-mi300x-oam-rack-8-racks-512-gpus">AMD MI300X OAM Rack (8 racks, 512 GPUs)</h3>
+
+<p><img src="/assets/2025-10-31-dc-simulator/amd_mi300x_oam_rack.png" alt="" /></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  Batch | Quant | Tok/GPU(avg) | Inst TPS | Tot TPS | #Inst | GPUs/Inst | TPxPPxEP | Mem/GPU (GB) | Limit | Fabric Load per Inst (GB/s intra/inter/rack) | Bounds tok/GPU(avg) (comp/hbm/comm)
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      1 |     4 |        107.24 |     107.24 |    54906.9 |   512 |         1 | 1x1x1 |       119.4 | compute |   0.0/  0.0/  0.0 |  165.0/7.98e+06/  inf
+      2 |     4 |        120.44 |     120.44 |    61664.7 |   512 |         1 | 1x1x1 |       120.4 | compute |   0.0/  0.0/  0.0 |  165.0/7.98e+06/  inf
+      4 |     4 |        133.64 |     133.64 |    68422.5 |   512 |         1 | 1x1x1 |       122.5 | compute |   0.0/  0.0/  0.0 |  165.0/7.98e+06/  inf
+      8 |     4 |        146.84 |     146.84 |    75180.3 |   512 |         1 | 1x1x1 |       126.6 | compute |   0.0/  0.0/  0.0 |  165.0/7.98e+06/  inf
+     10 |     4 |        151.09 |     151.09 |    77355.8 |   512 |         1 | 1x1x1 |       128.7 | compute |   0.0/  0.0/  0.0 |  165.0/7.98e+06/  inf
+     12 |     4 |        151.79 |     151.79 |    77714.4 |   512 |         1 | 1x1x1 |       130.8 | compute |   0.0/  0.0/  0.0 |  165.0/7.98e+06/  inf
+     16 |     4 |        151.79 |     151.79 |    77714.4 |   512 |         1 | 1x1x1 |       134.9 | compute |   0.0/  0.0/  0.0 |  165.0/7.98e+06/  inf
+      1 |     8 |        101.79 |     203.57 |    52115.1 |   256 |         2 | 1x1x2 |       132.9 | compute |   0.0/  0.0/  0.0 |  156.6/2.99e+06/9.66e+06
+      2 |     8 |        114.31 |     228.63 |    58529.2 |   256 |         2 | 1x1x2 |       134.3 | compute |   0.0/  0.0/  0.0 |  156.6/2.99e+06/9.66e+06
+      4 |     8 |        126.84 |     253.69 |    64943.4 |   256 |         2 | 1x1x2 |       137.0 | compute |   0.0/  0.0/  0.0 |  156.6/2.99e+06/9.66e+06
+      8 |     8 |        139.37 |     278.74 |    71357.5 |   256 |         2 | 1x1x2 |       142.5 | compute |   0.0/  0.0/  0.0 |  156.6/2.99e+06/9.66e+06
+     10 |     8 |        143.40 |     286.81 |    73422.4 |   256 |         2 | 1x1x2 |       145.3 | compute |   0.0/  0.0/  0.0 |  156.6/2.99e+06/9.66e+06
+     12 |     8 |        144.07 |     288.14 |    73762.9 |   256 |         2 | 1x1x2 |       148.0 | compute |   0.0/  0.0/  0.0 |  156.6/2.99e+06/9.66e+06
+     16 |     8 |        144.07 |     576.27 |    73762.9 |   128 |         4 | 1x1x4 |       105.4 | compute |   0.0/  0.0/  0.0 |  156.6/1.50e+06/4.83e+06
+      1 |    16 |         90.88 |     727.05 |    46531.3 |    64 |         8 | 1x1x8 |       112.4 | compute |   0.0/  0.0/  0.0 |  139.8/3.74e+05/2.42e+06
+      2 |    16 |        102.07 |     816.53 |    52258.2 |    64 |         8 | 1x1x8 |       115.1 | compute |   0.0/  0.0/  0.0 |  139.8/3.74e+05/2.42e+06
+      4 |    16 |        113.25 |     906.02 |    57985.2 |    64 |         8 | 1x1x8 |       120.6 | compute |   0.0/  0.0/  0.0 |  139.8/3.74e+05/2.42e+06
+      8 |    16 |        124.44 |     995.50 |    63712.1 |    64 |         8 | 1x1x8 |       131.6 | compute |   0.0/  0.0/  0.0 |  139.8/3.74e+05/2.42e+06
+     10 |    16 |        128.04 |    1024.31 |    65555.8 |    64 |         8 | 1x1x8 |       137.2 | compute |   0.1/  0.0/  0.0 |  139.8/3.74e+05/2.42e+06
+     12 |    16 |        128.63 |    1029.06 |    65859.7 |    64 |         8 | 1x1x8 |       142.7 | compute |   0.1/  0.0/  0.0 |  139.8/3.74e+05/2.42e+06
+     16 |    16 |        128.63 |    1029.06 |    65859.7 |    64 |         8 | 1x2x4 |       105.4 | compute |   0.1/  0.0/  0.0 |  139.8/7.48e+05/2.42e+06
+</code></pre></div></div>
+<ul>
+  <li>Lower sustained FLOPs (<code class="language-plaintext highlighter-rouge">llm_cluster_simulator.py:105</code>) yield ~152 tokens/GPU at batch 12 with INT4 weights.</li>
+  <li>Expert parallelism scales from 1-&gt;8 as precision grows, keeping per-GPU memory under the 192 GB cap.</li>
+</ul>
+
+<h3 id="amd-mi355x-oam-rack-8-racks-512-gpus">AMD MI355X OAM Rack (8 racks, 512 GPUs)</h3>
+
+<p><img src="/assets/2025-10-31-dc-simulator/amd_mi355x_oam_rack.png" alt="" /></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  Batch | Quant | Tok/GPU(avg) | Inst TPS | Tot TPS | #Inst | GPUs/Inst | TPxPPxEP | Mem/GPU (GB) | Limit | Fabric Load per Inst (GB/s intra/inter/rack) | Bounds tok/GPU(avg) (comp/hbm/comm)
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      1 |     4 |        135.22 |     135.22 |    69230.5 |   512 |         1 | 1x1x1 |       119.4 | compute |   0.0/  0.0/  0.0 |  208.0/1.01e+07/  inf
+      2 |     4 |        151.86 |     151.86 |    77751.2 |   512 |         1 | 1x1x1 |       120.4 | compute |   0.0/  0.0/  0.0 |  208.0/1.01e+07/  inf
+      4 |     4 |        168.50 |     168.50 |    86271.8 |   512 |         1 | 1x1x1 |       122.5 | compute |   0.0/  0.0/  0.0 |  208.0/1.01e+07/  inf
+      8 |     4 |        185.14 |     185.14 |    94792.5 |   512 |         1 | 1x1x1 |       126.6 | compute |   0.0/  0.0/  0.0 |  208.0/1.01e+07/  inf
+     10 |     4 |        190.50 |     190.50 |    97535.6 |   512 |         1 | 1x1x1 |       128.7 | compute |   0.0/  0.0/  0.0 |  208.0/1.01e+07/  inf
+     12 |     4 |        191.38 |     191.38 |    97987.8 |   512 |         1 | 1x1x1 |       130.8 | compute |   0.0/  0.0/  0.0 |  208.0/1.01e+07/  inf
+     16 |     4 |        191.38 |     191.38 |    97987.8 |   512 |         1 | 1x1x1 |       134.9 | compute |   0.0/  0.0/  0.0 |  208.0/1.01e+07/  inf
+      1 |     8 |        128.34 |     256.68 |    65710.3 |   256 |         2 | 1x1x2 |       132.9 | compute |   0.0/  0.0/  0.0 |  197.4/3.78e+06/1.22e+07
+      2 |     8 |        144.14 |     288.27 |    73797.7 |   256 |         2 | 1x1x2 |       134.3 | compute |   0.0/  0.0/  0.0 |  197.4/3.78e+06/1.22e+07
+      4 |     8 |        159.93 |     319.86 |    81885.1 |   256 |         2 | 1x1x2 |       137.0 | compute |   0.0/  0.0/  0.0 |  197.4/3.78e+06/1.22e+07
+      8 |     8 |        175.73 |     351.46 |    89972.6 |   256 |         2 | 1x1x2 |       142.5 | compute |   0.0/  0.0/  0.0 |  197.4/3.78e+06/1.22e+07
+     10 |     8 |        180.81 |     361.63 |    92576.1 |   256 |         2 | 1x1x2 |       145.3 | compute |   0.0/  0.0/  0.0 |  197.4/3.78e+06/1.22e+07
+     12 |     8 |        181.65 |     363.30 |    93005.3 |   256 |         2 | 1x1x2 |       148.0 | compute |   0.0/  0.0/  0.0 |  197.4/3.78e+06/1.22e+07
+     16 |     8 |        181.65 |     726.60 |    93005.3 |   128 |         4 | 1x1x4 |       105.4 | compute |   0.0/  0.0/  0.0 |  197.4/1.89e+06/6.10e+06
+      1 |    16 |        114.59 |     916.72 |    58669.9 |    64 |         8 | 1x1x8 |       112.4 | compute |   0.0/  0.0/  0.0 |  176.3/4.72e+05/3.05e+06
+      2 |    16 |        128.69 |    1029.54 |    65890.8 |    64 |         8 | 1x1x8 |       115.1 | compute |   0.1/  0.0/  0.0 |  176.3/4.72e+05/3.05e+06
+      4 |    16 |        142.80 |    1142.37 |    73111.7 |    64 |         8 | 1x1x8 |       120.6 | compute |   0.1/  0.0/  0.0 |  176.3/4.72e+05/3.05e+06
+      8 |    16 |        156.90 |    1255.20 |    80332.6 |    64 |         8 | 1x1x8 |       131.6 | compute |   0.1/  0.0/  0.0 |  176.3/4.72e+05/3.05e+06
+     10 |    16 |        161.44 |    1291.52 |    82657.3 |    64 |         8 | 1x1x8 |       137.2 | compute |   0.1/  0.0/  0.0 |  176.3/4.72e+05/3.05e+06
+     12 |    16 |        162.19 |    1297.51 |    83040.5 |    64 |         8 | 1x1x8 |       142.7 | compute |   0.1/  0.0/  0.0 |  176.3/4.72e+05/3.05e+06
+     16 |    16 |        162.19 |    1297.51 |    83040.5 |    64 |         8 | 1x2x4 |       105.4 | compute |   0.1/  0.0/  0.0 |  176.3/9.44e+05/3.05e+06
+</code></pre></div></div>
+<ul>
+  <li>MI355X inherits the MI300X topology but with stronger blocks: sustained FLOPs jump to 14.5 TF/s, lifting total throughput to ~98 k tokens/s at batch 12 INT4.</li>
+  <li>Fabric load remains low; further tuning should focus on kernel efficiency or additional racks rather than networking.</li>
+</ul>
+
+<h2 id="metric-glossary">Metric glossary</h2>
+<ul>
+  <li><strong>Tok/GPU(avg)</strong>: cluster-average tokens/s per active GPU (total rack TPS divided by total active GPUs); ideal for hardware-to-hardware comparisons.</li>
+  <li><strong>Inst TPS</strong>: sustained tokens/s for a single model instance under the chosen parallel plan.</li>
+  <li><strong>Total TPS</strong>: aggregate throughput across all eight racks of the preset.</li>
+  <li><strong>Limit</strong>: subsystem that capped throughput (<code class="language-plaintext highlighter-rouge">compute</code>, <code class="language-plaintext highlighter-rouge">hbm</code>, <code class="language-plaintext highlighter-rouge">comm</code>).</li>
+  <li><strong>Bounds tok/GPU(avg)</strong>: theoretical ceilings derived from compute, HBM, and communication throughput before efficiency scaling.</li>
+  <li><strong>Fabric load</strong>: effective bandwidth consumption per instance on the intra-server, inter-server, and inter-rack links.</li>
+</ul>
+
+<p>Because the simulator models steady-state decode, it omits prefill latency; extend the model if you need prompt-heavy workloads.</p>
+
+<h2 id="modeling-notes">Modeling notes</h2>
+
+<h3 id="utilisation-ceilings">Utilisation ceilings</h3>
+<p>The marketing peak numbers (e.g. 2,500 TFLOPs for GB200) assume perfect FP8 matmuls. Real decode workloads rarely exceed 20-30 % utilisation because they thrash the KV cache and wait on collectives. The sustained FLOPs in <code class="language-plaintext highlighter-rouge">GPU_PRESETS</code> (<code class="language-plaintext highlighter-rouge">llm_cluster_simulator.py:105-128</code>) reflect decode-mode telemetry from public benchmarks. Replace them with your own nsys/ncu traces if you have better data.</p>
+
+<p>The compute ceiling is estimated with:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>compute_bound_per_gpu ~ (sustained_flops * compute_scale) / flops_per_token
+</code></pre></div></div>
+
+<p>where <code class="language-plaintext highlighter-rouge">compute_scale</code> comes from <code class="language-plaintext highlighter-rouge">QUANT_PRESETS</code>, and <code class="language-plaintext highlighter-rouge">flops_per_token</code> is derived from the active parameter count in the MoE (<code class="language-plaintext highlighter-rouge">llm_cluster_simulator.py:70-101</code>). If observed tokens/GPU exceed the ceiling, tighten those inputs.</p>
+
+<h3 id="parameter-provenance">Parameter provenance</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">sustained_flops</code>: decode-mode throughput after utilisation losses (20-35 % below peak). Update with measurements if available.</li>
+  <li><code class="language-plaintext highlighter-rouge">hbm_bw</code>: effective HBM bandwidth assuming 60-70 % utilisation on decode-heavy kernels.</li>
+  <li><code class="language-plaintext highlighter-rouge">compute_scale</code>: empirical uplift from lower-precision kernels; tune to your INT4/INT8 stack.</li>
+  <li><code class="language-plaintext highlighter-rouge">kv_bytes_per_elem</code>: defaults assume FP16 KV for 16-bit, FP8/INT8 for 8-bit, and compressed FP8 for 4-bit variants.</li>
+  <li>Interconnect bandwidths (<code class="language-plaintext highlighter-rouge">intra_server_bw</code>, <code class="language-plaintext highlighter-rouge">inter_server_bw</code>, <code class="language-plaintext highlighter-rouge">inter_rack_bw</code>): sourced from vendor topology guides; swap in NCCL microbenchmark results for accuracy.</li>
+</ul>
+
+<h3 id="qwen3-mixture-of-experts-assumptions">Qwen3 mixture-of-experts assumptions</h3>
+<ul>
+  <li>Default: top-8-of-128 MoE with 88 % of parameters in experts and 12 % shared; adjust <code class="language-plaintext highlighter-rouge">expert_param_fraction</code>, <code class="language-plaintext highlighter-rouge">shared_param_fraction</code>, and <code class="language-plaintext highlighter-rouge">active_experts</code> to match your checkpoint.</li>
+  <li>Expert traffic is modelled as an all-to-all exchange of FP16 activations with a 2x dispatch factor (<code class="language-plaintext highlighter-rouge">moe_dispatch_factor</code>); raise it if packing overhead is higher.</li>
+  <li>Expert-parallel degrees (<code class="language-plaintext highlighter-rouge">ep_candidates</code>) multiply the tensor x pipeline mesh; shared weights replicate, expert weights shard.</li>
+</ul>
+
+<h3 id="why-gb200-outpaces-mi355x">Why GB200 outpaces MI355X</h3>
+<ul>
+  <li>Per-GPU sustained FLOPs: 24 TF/s for GB200 versus 14.5 TF/s for MI355X (<code class="language-plaintext highlighter-rouge">llm_cluster_simulator.py:112-119</code>), a 1.65x gap that dominates when runs are compute bound.</li>
+  <li>Rack population: NVL72 racks host 72 GPUs each (9 servers x 8 GPUs) whereas the MI355X racks hold 64 (<code class="language-plaintext highlighter-rouge">llm_cluster_simulator.py:132-171</code>), adding ~12.5 % more devices to the GB200 sweep.</li>
+  <li>Aggregate compute wins: multiplying the factors above gives ~1.9x more usable FLOPs for GB200, so total TPS lands just under 2x higher despite identical batch sizes and quant modes.</li>
+</ul>
+
+<h2 id="references">References</h2>
+<ul>
+  <li>SemiAnalysis: <a href="https://newsletter.semianalysis.com/p/amd-advancing-ai-mi350x-and-mi400-ualoe72-mi500-ual256?utm_source=publication-search">AMD Advancing AI - MI350X and beyond</a></li>
+  <li>Qwen3 architecture primer: <a href="https://magazine.sebastianraschka.com/p/qwen3-from-scratch">Sebastian Raschka’s deep dive</a></li>
+  <li><a href="https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/dgx-superpod-components.html">NVIDIA GB racks architecture</a></li>
+  <li><a href="https://www.servethehome.com/amd-instinct-mi350-launch-event-coverage/amd-instinct-mi350-rack-scale-infrastructure-solutions/">AMD racks</a></li>
+</ul>
+
+<h2 id="want-me-to-work-with-you-on-this">Want me to work with you on this?</h2>
+
+<p>Do you want to work together to optimize your data center, racks, nodes, networking, storage, operations? Contact me!</p>
+
+<h2 id="about-the-author">about the author</h2>
+
+<p>I have more than 20 years of experience in neural networks in both hardware and software (a rare combination). About me:  <a href="https://medium.com/@culurciello/">Medium</a>,  <a href="https://culurciello.github.io/">webpage</a>,  <a href="https://scholar.google.com/citations?user=SeGmqkIAAAAJ">Scholar</a>,  <a href="https://www.linkedin.com/in/eugenioculurciello/">LinkedIn</a>.</p>
+
+<p>If you found this article useful, please consider a  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a>  to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Data-center AI cluster, rack simulator]]></summary></entry><entry><title type="html">Physical vs digital</title><link href="http://localhost:4000/2025/10/28/physical.html" rel="alternate" type="text/html" title="Physical vs digital" /><published>2025-10-28T00:00:00-04:00</published><updated>2025-10-28T00:00:00-04:00</updated><id>http://localhost:4000/2025/10/28/physical</id><content type="html" xml:base="http://localhost:4000/2025/10/28/physical.html"><![CDATA[<h1 id="physical-vs-digital">Physical vs digital</h1>
 
 <p><img src="/assets/2025-10-28-physical/1.jpg" alt="" /></p>
 
@@ -879,50 +1178,4 @@ Yet we failed to translate research into a revolution that can bring back to our
 
 <p>I have more than 20 years of experience in neural networks in both hardware and software (a rare combination). About me:  <a href="https://medium.com/@culurciello/">Medium</a>,  <a href="https://culurciello.github.io/">webpage</a>,  <a href="https://scholar.google.com/citations?user=SeGmqkIAAAAJ">Scholar</a>,  <a href="https://www.linkedin.com/in/eugenioculurciello/">LinkedIn</a>.</p>
 
-<p>If you found this article useful, please consider a  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a>  to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Robotics and AI in 2024 and beyond — part 2]]></summary></entry><entry><title type="html">Robotics and AI in 2024 and beyond — part 1</title><link href="http://localhost:4000/2023/12/13/robotics-2024-part1.html" rel="alternate" type="text/html" title="Robotics and AI in 2024 and beyond — part 1" /><published>2023-12-13T00:00:00-05:00</published><updated>2023-12-13T00:00:00-05:00</updated><id>http://localhost:4000/2023/12/13/robotics-2024-part1</id><content type="html" xml:base="http://localhost:4000/2023/12/13/robotics-2024-part1.html"><![CDATA[<h1 id="robotics-and-ai-in-2024-and-beyond--part-1">Robotics and AI in 2024 and beyond — part 1</h1>
-
-<p><img src="/assets/2023-12-13-robotics-2024-part1/1.png" alt="" /></p>
-
-<p>a robot generated by a robot (DALL-E2)</p>
-
-<p>Robots, such as the one populating sci-fi movies, are not yet part of our lives. We do not have robots that can cook, or dust our surfaces, fold our clothes, and do laundry, clean the house, nor we have robot brains that can drive our car in any environmental conditions. The reason is simply we have not been able to create an artificial robot brain “controller” that can deal with the multi-faceted complexity of our world.</p>
-
-<p>In this article we will explore ideas to create a robot brain and how to train it.</p>
-
-<h1 id="physical-world-multi-modal-learning"><strong>Physical world multi-modal learning</strong></h1>
-
-<p>Robots need a brain that can understand the world in its entirety and based on a complex knowledge graph. The complexity in robotics is that both an understanding of the world and a connection to goal-oriented applications is required to be effective.</p>
-
-<p>For a long time, we have tried to create robot brains by patching separate modules and algorithms, and this approach has not worked. Learning to recognize objects and to grasp them, or to move in space have all the same roots in understanding the three-dimensionality of space and the relationship between spaces and object visual perception. At the same time planning motion or a sequence of process steps requires the basic understanding of the impact of the robot action in the same space and onto the same objects.</p>
-
-<p>What is required is a common model that can learn multi-modal experiences. A robot will have a set of motion capabilities, a vector of actions, and a set of sensors, for example vision, audio, proprioception. Learning needs to correlate all these modalities with the flow of actions and changes in the environment. This means that we need a robot brain capable of evaluating the sequence of sensory inputs and providing a sequence of outputs. A unified model will be able to understand space and objects, move, and manipulate objects.</p>
-
-<p>A robot brain needs to learn a knowledge graph in the physical world. What is a knowledge graph? It is a system that learns real-world “concepts” and can inter-link them based on their semantic and physical meaning and relationships. For example, the concept “cat” in our brain is created by seeing cats, hearing cats, interacting with cats. The fact that we can link worlds like  <em>Egyptian</em>  or  <em>cat</em>  or  <em>Mann</em> happens because these concepts are linked together in our knowledge. We need to build the same knowledge graph into a robot brain, so they can understand the world and all relationships between its components.</p>
-
-<h1 id="goals-and-instructions"><strong>Goals and instructions</strong></h1>
-
-<p>We need robots to help us in our everyday activities and support us in tedious repetitive tasks. Folding dry clothes after a laundry session is an example; it is a repetitive activity that is nevertheless never the same. There is always a difference in what clothes to fold, what their state is, where you pick them up, and where you lay them down. There are infinite configurations that require high levels of generalization by a robot brain. More of this in the following section (learning).</p>
-
-<p>A robot needs to listen to some instruction and execute it. Large language models make understanding human verbal instructions possible. The robot brain now needs to break down the instructions into a plan or successive steps to achieve the goal. Consider the example, for completing a goal: “pick up the blue bottle” when standing at a corner of a room. This simple command in text needs to unleash a sequence of planned motions and real-world interactions: figure out what are traversable areas in the room, where are obstacles, where is the target bottle, and planning motion towards it and an approach to grasping the item.</p>
-
-<p>The robot brain sequential planning is always the same: observe the environment, consult on the goal of the instructions, then perform some actions. This loop repeats many times until the goal is reached.</p>
-
-<p>Planning may be recalling steps in an example or previously completed sequence. Or it may involve mental simulation in the representation space to evaluate multiple possible action sequences.</p>
-
-<h1 id="embodiment"><strong>Embodiment</strong></h1>
-
-<p>Imagine we have a video demonstration of a task. Learning to repeat the same task requires to learn a correlation between what we observe and the sequence of actions we want to perform. Here comes the first big problem: we need this data to come from the first-person perspective of the robot. In other word the sensing and actions need to be coming from the robot body. Learning would be much impossible if we cannot correlate perception and action. This requires the robot and learning experience to be embodied. The complexity is that we cannot easily get training data for such a robot unless we use an external “oracle” controller to gather them. Think of a human piloting a character in a videogame. Therefore, we need to control the robot and create a few examples of the task. This of course is a time-consuming data collection problem, given that we cannot train a robot brain with just 100 examples or maybe even 1000. We may need a large amount, maybe in the same order of magnitude as the samples used to train an LLM.</p>
-
-<p>It would be much easier if the robot could learn to imitate actions from a video, just like we do with YouTube videos. But the chicken-in-the-egg problem is that the robot has not learned to control its own body and does not know how to “imitate” an action.</p>
-
-<p>Where is the mirror-neuron for robots? How do we learn the capability of imitation?</p>
-
-<p>We need to study how to develop a curriculum to learn progressively vision, 3d space, mobility, attention to other agents such as humans, and finally the ability to imitate them.</p>
-
-<p><em>… end of part I</em></p>
-
-<h1 id="about-the-author">about the author</h1>
-
-<p>I have more than 20 years of experience in neural networks in both hardware and software (a rare combination). About me:  <a href="https://medium.com/@culurciello/">Medium</a>,  <a href="https://culurciello.github.io/">webpage</a>,  <a href="https://scholar.google.com/citations?user=SeGmqkIAAAAJ">Scholar</a>,  <a href="https://www.linkedin.com/in/eugenioculurciello/">LinkedIn</a>.</p>
-
-<p>If you found this article useful, please consider a  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a>  to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Robotics and AI in 2024 and beyond — part 1]]></summary></entry></feed>
+<p>If you found this article useful, please consider a  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a>  to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Robotics and AI in 2024 and beyond — part 2]]></summary></entry></feed>

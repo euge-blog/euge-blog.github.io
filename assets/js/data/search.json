@@ -1,6 +1,21 @@
 [
   
   {
+    "title": "Data-center AI cluster, rack simulator",
+    "url": "/2025/10/31/dc-simulator.html",
+    "categories": "",
+    "tags": "",
+    "date": "2025-10-31 00:00:00 -0400",
+    
+
+
+
+
+
+    "snippet": "Data-center AI cluster, rack simulatorSizing an AI data center that stays relevant for 5-10 years requires navigating aggressive hardware roadmaps, evolving model architectures, and uncertain workload mixes. Decisions on GPUs, fabrics, and rack counts are costly to reverse, so teams need a quick ..."
+  },
+  
+  {
     "title": "Physical vs digital",
     "url": "/2025/10/28/physical.html",
     "categories": "",
