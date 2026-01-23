@@ -1,4 +1,33 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US"><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en-US" /><updated>2025-10-31T10:37:41-04:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Eugenio Culurciello Blog</title><subtitle>A minimal, responsive, and powerful Jekyll theme for presenting professional writing.</subtitle><entry><title type="html">Data-center AI cluster, rack simulator</title><link href="http://localhost:4000/2025/10/31/dc-simulator.html" rel="alternate" type="text/html" title="Data-center AI cluster, rack simulator" /><published>2025-10-31T00:00:00-04:00</published><updated>2025-10-31T00:00:00-04:00</updated><id>http://localhost:4000/2025/10/31/dc-simulator</id><content type="html" xml:base="http://localhost:4000/2025/10/31/dc-simulator.html"><![CDATA[<h1 id="data-center-ai-cluster-rack-simulator">Data-center AI cluster, rack simulator</h1>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US"><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" hreflang="en-US" /><updated>2026-01-23T15:50:34-05:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Eugenio Culurciello Blog</title><subtitle>A minimal, responsive, and powerful Jekyll theme for presenting professional writing.</subtitle><entry><title type="html">What is the value of college education in the era of AI</title><link href="http://localhost:4000/2026/01/23/value-college-ai.html" rel="alternate" type="text/html" title="What is the value of college education in the era of AI" /><published>2026-01-23T00:00:00-05:00</published><updated>2026-01-23T00:00:00-05:00</updated><id>http://localhost:4000/2026/01/23/value-college-ai</id><content type="html" xml:base="http://localhost:4000/2026/01/23/value-college-ai.html"><![CDATA[<h1 id="what-is-the-value-of-college-education-in-the-era-of-ai-where-everyone-has-a-tutor-at-their-disposal-with-ai-agents">What is the value of college education in the era of AI where everyone has a tutor at their disposal with AI agents?</h1>
+
+<p>The value of college in the age of AI is definitely shifting. If we pretend nothing has changed, we miss the point. If we declare college obsolete, we also miss the point. The interesting truth lives in the uncomfortable middle.</p>
+
+<p>Start with the obvious disruption. AI tutors flatten one of higher education’s traditional advantages: access to explanations. Scarcity used to matter. A good professor, a quiet library, office hours with someone who really knew the material—those were hard to get. Now explanations are abundant. You can ask an AI to walk you through linear algebra, critique your essay, debug your code, or simulate a deep discourse at 3 a.m. This erodes the value of college as a content delivery system. Lectures, homework sets, even many exams are no longer defensible as proof of learning. If the core offering is “we explain things,” AI does that faster, cheaper, and without ego.</p>
+
+<p>So if college were just about information transfer, it would already be dead.
+But it never really was, even if universities sometimes pretended otherwise.
+The durable value of college lies in things that are harder to automate or replicate with a personal AI tutor. One is structured difficulty. College forces sustained engagement with ideas you didn’t choose, on timelines you didn’t design, under evaluation by humans who are not impressed by clever prompts. This matters because real competence isn’t built from curiosity alone. It’s built from friction. AI removes friction by default. Education still needs some.</p>
+
+<p>Another is social and institutional signaling. This part makes people uncomfortable, but it’s real. A degree is still a proxy signal for persistence, baseline competence, and the ability to function inside complex systems. AI hasn’t replaced hiring filters; it’s made them stricter. When everyone can generate polished output, employers care more about who has been tested in environments with constraints, norms, and peer comparison. College is still one of the few large-scale systems that provides that kind of standardized, legible signal.</p>
+
+<p>Then there’s something subtler: epistemic calibration. A good college education teaches you how knowledge is made, not just what the answers are. You learn what counts as evidence in a field, how experts disagree, how models fail, how incentives warp truth. AI can explain a result, but it does not automatically teach you when not to trust an answer, including its own. That skepticism is socially learned. It comes from argument, embarrassment, feedback, and watching smart people be wrong in public.</p>
+
+<p>There’s also the human network effect. College compresses a dense network of peers at a similar life stage, all exploring identity, ambition, and capability at the same time. AI can tutor you, but it cannot replace late-night arguments, collaborative failure, status games, mentorship accidents, or the long tail of weak ties that later turn into opportunities. These are not side benefits. They are a major part of the return on investment, especially in fields where careers are shaped by who trusts you, not just what you know.</p>
+
+<p>That said, the value of college is becoming sharply uneven.</p>
+
+<p>Elite institutions that provide strong networks, research access, and real gatekeeping may become more valuable, not less. Mid-tier institutions that rely on lectures, generic credentials, and debt-financed promises are in danger. For motivated learners with AI tutors, open resources, and real projects, the opportunity cost of four years and large debt is increasingly hard to justify unless the institution adds something distinctive.</p>
+
+<p>The smart reframing is this: AI turns education from a content problem into a judgment problem. What should I learn, in what order, under what constraints, and in what social context? College can still be excellent at answering that question—but only when it is intentional about it.</p>
+
+<p>In the era of AI tutors, college is no longer about access to intelligence. It’s about access to environments that shape judgment, discipline, identity, and trust. When it does that well, it remains valuable. When it doesn’t, AI quietly eats its lunch while charging nothing and never assigning busywork.
+The strange twist is that AI doesn’t make human education irrelevant. It makes shallow education irrelevant. That distinction is where the future is being decided.</p>
+
+<h2 id="about-the-author">about the author</h2>
+
+<p>I have more than 20 years of experience in neural networks in both hardware and software (a rare combination). About me:  <a href="https://medium.com/@culurciello/">Medium</a>,  <a href="https://culurciello.github.io/">webpage</a>,  <a href="https://scholar.google.com/citations?user=SeGmqkIAAAAJ">Scholar</a>,  <a href="https://www.linkedin.com/in/eugenioculurciello/">LinkedIn</a>.</p>
+
+<p>If you found this article useful, please consider a  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a>  to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[What is the value of college education in the era of AI where everyone has a tutor at their disposal with AI agents?]]></summary></entry><entry><title type="html">Data-center AI cluster, rack simulator</title><link href="http://localhost:4000/2025/10/31/dc-simulator.html" rel="alternate" type="text/html" title="Data-center AI cluster, rack simulator" /><published>2025-10-31T00:00:00-04:00</published><updated>2025-10-31T00:00:00-04:00</updated><id>http://localhost:4000/2025/10/31/dc-simulator</id><content type="html" xml:base="http://localhost:4000/2025/10/31/dc-simulator.html"><![CDATA[<h1 id="data-center-ai-cluster-rack-simulator">Data-center AI cluster, rack simulator</h1>
 
 <p>Sizing an AI data center that stays relevant for 5-10 years requires navigating aggressive hardware roadmaps, evolving model architectures, and uncertain workload mixes. Decisions on GPUs, fabrics, and rack counts are costly to reverse, so teams need a quick way to stress-test assumptions before committing capital.</p>
 
@@ -1096,86 +1125,4 @@ Yet we failed to translate research into a revolution that can bring back to our
 
 <p>I have more than 20 years of experience in neural networks in both hardware and software (a rare combination). About me:  <a href="https://medium.com/@culurciello/">Medium</a>,  <a href="https://culurciello.github.io/">webpage</a>,  <a href="https://scholar.google.com/citations?user=SeGmqkIAAAAJ">Scholar</a>,  <a href="https://www.linkedin.com/in/eugenioculurciello/">LinkedIn</a>.</p>
 
-<p>If you found this article useful, please consider a  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a>  to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Learning to see]]></summary></entry><entry><title type="html">Robotics and AI in 2024 and beyond — part 2</title><link href="http://localhost:4000/2024/02/24/robotics-2024-part2.html" rel="alternate" type="text/html" title="Robotics and AI in 2024 and beyond — part 2" /><published>2024-02-24T00:00:00-05:00</published><updated>2024-02-24T00:00:00-05:00</updated><id>http://localhost:4000/2024/02/24/robotics-2024-part2</id><content type="html" xml:base="http://localhost:4000/2024/02/24/robotics-2024-part2.html"><![CDATA[<h1 id="robotics-and-ai-in-2024-and-beyond--part-2">Robotics and AI in 2024 and beyond — part 2</h1>
-
-<p><img src="/assets/2024-02-24-robotics-2024-part2/1.png" alt="" /></p>
-
-<p>designed with AI by Dall-E2</p>
-
-<p>How do we get robots to be useful in our everyday life? The robots we can afford today have severe limitations in understanding the space around it and in continual aggregation of knowledge and expertise. Robotics to date is often a collage of disparate algorithms and models that is unable to grown and learn to generalize and operate in our environment. What can we do to break this vicious cycle?</p>
-
-<p>One idea may be to start from zero. Can we train a robot from scratch in the same way we train a human baby? What would it take for a baby robot to start learning about the world, interacting and eventually imitating other agents?</p>
-
-<p>This idea is effectively “growing a brain” for robots, connecting it to the robot body, capabilities, and possibilities of interaction with the world. How can this be achieved? A possible way to do this is to do what we do with our babies: stimulating them to interact with us and the world. A human baby at the beginning does not even know where to look, or what is what. Yet within a handful of months, it builds up a complex representation of herself, other humans, and the world around her. All that came from training and stimulation, that parents, grand-parents, care-givers often give non-stop for every one of the baby’s awake hours. What does a baby learn?</p>
-
-<p>The ”first steps of learning”:</p>
-
-<ol>
-  <li>
-    <p>What to see, to hear, to feel</p>
-  </li>
-  <li>
-    <p>What are other people around</p>
-  </li>
-  <li>
-    <p>How to interpret other people (agents)</p>
-  </li>
-  <li>
-    <p>What is my own body</p>
-  </li>
-  <li>
-    <p>The environment around me</p>
-  </li>
-  <li>
-    <p>How to imitate</p>
-  </li>
-</ol>
-
-<p>Once a baby learns to imitate others, there is a sudden acceleration in learning. Imitation seems like a trivial task to our trained minds, but it has immense potential. It allows to transfer information from one individual to another (young baby) one very effectively. Learning to imitate is the cornerstone of training because it offers examples of behavior that was previously optimized, preventing the young baby from lengthy, costly, potentially dangerous trials-and-errors.</p>
-
-<p>But how do babies learn to imitate? Imitation is not the simplest task that a baby (or a baby robot) needs to learn, neither is one of the first. Yet it may be the giant step forward in developmental learning that bootstraps lifelong learning and an intelligent brain.</p>
-
-<p>In order to imitate another agent, human being, an agent needs to understand what is self, what is others, what are objects, and what are agents, how the world around works, how the self or other agents interact with the world and its objects, and the dynamics of these interactions. In substance it needs to learn the foundations of knowledge that enable an acceleration of learning. A baby that learns to imitate can now learn many skills by just observing others. A robot that learned to imitate, can train on a multitude of YouTube videos.</p>
-
-<p><strong>”First steps of learning”: How do we get there?</strong></p>
-
-<p>Child development and early learning sciences offer innumerable insights on how human babies grow to learn the  <em>first steps of learning</em>. All these scientific discoveries, theory of the mind and brain, neuroscience, psychology, help us immensely in the creation and growing of a brain for robots. One advantage we have is that we can build one and validate our theories. The disadvantage is that this cannot be done by trial-and-error.</p>
-
-<p>Here follows a summary of the components and ideas we may start with. These ideas follow decades of scientific discovery in the fields mentioned above.</p>
-
-<p><strong>Brain and body</strong>: an entity needs to have a brain capable of learning a knowledge graph of the environment it is embedded in. Meaning it needs to support the kind of learning that we want to achieve, eg.: human level. The architecture of this brain is currently unknown, but recent AI foundational models (Large Language Models or LLM) offers insights because they learn a knowledge graph (on words), albeit not multi-modal and embodied. A robot body is foundational to learning because experiences are a combination of body sensory interactions with the world around us. Eyes, ears, touch, all senses come from the body, thus all knowledge comes from the body.</p>
-
-<p><strong>Own Goals</strong>: an entity needs to make its own goals. Imagine the first days for a baby or a baby robot: it needs to learn where to look or what to pay attention to. How does it decide to look at a care-giver face or the motion of another agent as opposed to leaves moving in the background? Even basic sensory attention needs to be directed by some goal. Learning a model of the world cannot be based on static pre-defined cost-functions or reward-functions. The robot ought to learn its own goals and fine-tune its capabilities from the ground-up. How do humans learn all this? What are the ingredients? Are babies born with pre-defined goals (look at faces, suppress hunger, reject pain, etc.)?</p>
-
-<p><strong>Learning algorithms</strong>: An essential component of the brain of a robots is the way it learns from its experiences. Since we want the entity to be able to generate its own goals, we cannot define specific learning function to optimize. We cannot rely on supervised learning because we would need an oracle agent to always provide supervision. We cannot rely on reinforcement learning because it is based on pre-defined reward functions. We cannot use imitation learning because it is essentially a form of supervision. The only possible type of learning in blank-slate robot or young human baby is self-supervised predictive learning. In the real world there is no ground truth but itself. Prediction forecasts the future, and the future is only a few instants away. When that future is realized, we can estimate the value of our prediction, and its validity.</p>
-
-<p>Supervision and reinforcement come into play as agents own goals and techniques. They need to be learned.</p>
-
-<p><strong>Learning environment</strong>: an entity needs a stimulating environment embedded with trainers, other agents that have previously learned a task and can show examples, provide feedback. A static environment with just objects is not enough. In robotics the cost of tutoring is prohibitive as it involves humans operating in real time. Automata are not helpful because they cannot provide fine feedback and the agent can only learn as much as the automata: pre-confectioned solutions. Training agents provide feedback with voice, and no-verbal cues like facial expressions and sounds.</p>
-
-<p><strong>A Proposal</strong></p>
-
-<p>Imagine a robot, sitting on a virtual desk inside your screen. A human operator can interact with the robot and a few objects on the tale, can talk, can move artificial arms in the virtual space.</p>
-
-<p>How can our robot:</p>
-
-<ul>
-  <li>
-    <p>Learn to pay attention to the interactions? Not to look at leaves outside…</p>
-  </li>
-  <li>
-    <p>Learn what to see, hear?</p>
-  </li>
-</ul>
-
-<p>We believe that in robotics now it is the time to ask the right questions. How does a brain develop? How can we learn to feed a robotic brain with sensory inputs so we can foster self-learning of reward mechanisms?</p>
-
-<h3 id="we-believe-we-have-to-start-with-learning-tosee">We believe we have to start with Learning to see.</h3>
-
-<p><em>… to be continued… in part 3</em></p>
-
-<h1 id="about-the-author">about the author</h1>
-
-<p>I have more than 20 years of experience in neural networks in both hardware and software (a rare combination). About me:  <a href="https://medium.com/@culurciello/">Medium</a>,  <a href="https://culurciello.github.io/">webpage</a>,  <a href="https://scholar.google.com/citations?user=SeGmqkIAAAAJ">Scholar</a>,  <a href="https://www.linkedin.com/in/eugenioculurciello/">LinkedIn</a>.</p>
-
-<p>If you found this article useful, please consider a  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a>  to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Robotics and AI in 2024 and beyond — part 2]]></summary></entry></feed>
+<p>If you found this article useful, please consider a  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=Q3FHE3BWSC72W">donation</a>  to support more tutorials and blogs. Any contribution can make a difference!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Learning to see]]></summary></entry></feed>
