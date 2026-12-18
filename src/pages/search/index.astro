@@ -1,0 +1,30 @@
+---
+import Site from '../../layouts/Site.astro';
+---
+<Site title="Search" path="/search/" noIndex>
+  <section class="reading-width">
+    <h1>Search</h1>
+    <div id="search" aria-label="Search blog posts">
+      <p id="search-status" role="status">Loading search…</p>
+      <noscript><p>Search requires JavaScript. You can also <a href="/">browse all posts</a>.</p></noscript>
+    </div>
+  </section>
+<script is:inline>
+  const searchStatus = document.querySelector('#search-status');
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = '/pagefind/pagefind-ui.css';
+  document.head.append(stylesheet);
+
+  const script = document.createElement('script');
+  script.src = '/pagefind/pagefind-ui.js';
+  script.onload = () => {
+    searchStatus.remove();
+    new window.PagefindUI({ element: '#search', bundlePath: '/pagefind/', showImages: false });
+  };
+  script.onerror = () => {
+    searchStatus.textContent = 'Search is unavailable. Browse the posts using the Posts link.';
+  };
+  document.head.append(script);
+</script>
+</Site>

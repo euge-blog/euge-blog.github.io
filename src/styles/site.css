@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#faf9f5, #15171a);
+  --text: light-dark(#202523, #eaede9);
+  --muted: light-dark(#52605a, #a9b6b0);
+  --line: light-dark(#d8ded6, #3a4540);
+  --accent: light-dark(#17624c, #91d5b8);
+  --panel: light-dark(#eeefe9, #232b29);
+  --heading-font: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  background: var(--background);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+body { min-height: 100vh; margin: 0; display: flex; flex-direction: column; }
+main { flex: 1; padding-block: clamp(2.5rem, 8vw, 5.5rem); }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 0.13em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+img { height: auto; max-width: 100%; }
+
+.shell { width: min(64rem, calc(100% - 2.5rem)); margin-inline: auto; }
+.reading-width { max-width: 46rem; margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+.header-inner, .footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1rem;
+}
+.site-header nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.site-header a, .site-footer a { color: inherit; text-decoration: none; }
+.site-header a:is(:hover, [aria-current]), .site-footer a:hover { text-decoration: underline; }
+.brand { display: inline-flex; align-items: center; gap: 0.75rem; font-weight: 650; }
+.brand img { border-radius: 50%; }
+.skip-link { position: absolute; inset: 0.75rem auto auto 0.75rem; padding: 0.5rem; background: var(--background); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+h1, h2, h3 { font-family: var(--heading-font); font-weight: 500; line-height: 1.15; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.35rem, 5vw, 4rem); margin: 0 0 1.5rem; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
+h3 { font-size: 1.4rem; }
+time { color: var(--muted); font-size: 0.875rem; }
+
+.post-list { padding: 0; margin: 0; list-style: none; }
+.post-list li { border-top: 1px solid var(--line); padding-block: 1.55rem; }
+.post-list h2 { margin: 0.4rem 0; }
+.post-list h2 a { color: inherit; text-decoration: none; }
+.post-list h2 a:hover { color: var(--accent); text-decoration: underline; }
+.post-list p { margin: 0.5rem 0 0; color: var(--muted); }
+.pagination, .post-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.pagination span, .post-navigation span { color: var(--muted); }
+.post-navigation { margin-top: 3rem; }
+.post-navigation a { flex: 1 1 15rem; }
+.post-navigation span { display: block; font-size: 0.875rem; }
+
+.article-header { border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+.article-header h1 { margin-top: 0.6rem; }
+.prose { font-size: 1.075rem; line-height: 1.75; overflow-wrap: anywhere; }
+.prose h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+.prose h2, .prose h3 { margin-top: 2.1em; }
+.prose img { display: block; margin: 1.75rem auto; }
+.prose pre, .prose table { display: block; max-width: 100%; overflow-x: auto; }
+.prose pre, .prose code { border-radius: 0.25rem; }
+.prose pre { padding: 1rem; }
+.prose :not(pre) > code { background: var(--panel); padding: 0.12em 0.25em; }
+.prose table { border-collapse: collapse; font-size: 0.95rem; }
+.prose :is(td, th) { border: 1px solid var(--line); padding: 0.5rem; }
+.prose blockquote { border-inline-start: 3px solid var(--line); padding-inline-start: 1rem; margin-inline: 0; }
+.prose hr { border: 0; border-top: 1px solid var(--line); }
+
+#search {
+  --pagefind-ui-font: system-ui, sans-serif;
+  --pagefind-ui-primary: var(--accent);
+  --pagefind-ui-text: var(--text);
+  --pagefind-ui-background: var(--background);
+  --pagefind-ui-border: var(--line);
+  --pagefind-ui-tag: var(--panel);
+}

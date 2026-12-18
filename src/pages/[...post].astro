@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import { formatDate, getPosts, postPath, postUrl } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, index) => ({
+    params: { post: postPath(post) },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const { title, date, description } = post.data;
+---
+<Site title={title} description={description} path={postUrl(post)} published={date}>
+  <article class="reading-width" data-pagefind-body>
+    <header class="article-header">
+      <time datetime={date}>{formatDate(date)}</time>
+      <h1 data-pagefind-meta="title">{title}</h1>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+  <nav class="reading-width post-navigation" aria-label="Adjacent posts">
+    {newer && <a href={postUrl(newer)} rel="next"><span>← Newer post</span>{newer.data.title}</a>}
+    {older && <a href={postUrl(older)} rel="prev"><span>Older post →</span>{older.data.title}</a>}
+  </nav>
+</Site>

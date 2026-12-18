@@ -1,0 +1,7 @@
+---
+import Archive from '../components/Archive.astro';
+import { getPosts, postsPerPage } from '../lib/posts';
+
+const posts = await getPosts();
+---
+<Archive posts={posts.slice(0, postsPerPage)} page={1} pageCount={Math.ceil(posts.length / postsPerPage)} />

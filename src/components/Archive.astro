@@ -1,0 +1,33 @@
+---
+import Site from '../layouts/Site.astro';
+import { archiveUrl, formatDate, postUrl, postsPerPage, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  page: number;
+  pageCount: number;
+}
+
+const { posts, page, pageCount } = Astro.props;
+---
+<Site path={archiveUrl(page)} title={page > 1 ? `Posts · Page ${page}` : undefined}>
+  <section class="reading-width">
+    <h1>Posts</h1>
+    <ol class="post-list" start={(page - 1) * postsPerPage + 1}>
+      {posts.map((post) => (
+        <li>
+          <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+          <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
+          <p>{post.data.description}</p>
+        </li>
+      ))}
+    </ol>
+    {pageCount > 1 && (
+      <nav class="pagination" aria-label="Archive pages">
+        {page > 1 && <a href={archiveUrl(page - 1)} rel="prev">← Newer posts</a>}
+        <span>Page {page} of {pageCount}</span>
+        {page < pageCount && <a href={archiveUrl(page + 1)} rel="next">Older posts →</a>}
+      </nav>
+    )}
+  </section>
+</Site>
